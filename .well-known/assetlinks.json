@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.flutto.aero",
+      "sha256_cert_fingerprints": [
+        "23:F9:C2:3C:4F:AE:54:46:1A:F2:77:3C:62:88:36:E9:62:51:89:3E:EF:E5:84:FB:30:93:FC:03:B4:0E:D7:BD"
+      ]
+    }
+  }
+]

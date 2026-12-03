@@ -61,9 +61,13 @@
     return;
   }
   var target = 'aero://community/reel/' + encodeURIComponent(id);
-  btn.setAttribute('href', target);
+  // Chrome honors intent:// URLs natively, including package pinning.
+  var intentUrl = 'intent://community/reel/' + encodeURIComponent(id)
+    + '#Intent;scheme=aero;package=com.flutto.aero;end';
+  btn.setAttribute('href', intentUrl);
   document.getElementById('hint').style.display = 'block';
   // Bounce straight into the app; the button stays as the manual fallback.
+  // (Browsers that block the gesture-less jump still get the button.)
   window.location.replace(target);
 })();
 </script>

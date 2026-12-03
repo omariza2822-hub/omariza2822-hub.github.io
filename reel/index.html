@@ -60,15 +60,24 @@
     btn.style.display = 'none';
     return;
   }
-  var target = 'aero://community/reel/' + encodeURIComponent(id);
-  // Chrome honors intent:// URLs natively, including package pinning.
+  // Chrome and Custom Tabs honor intent:// URLs natively, package-pinned;
+  // the id rides in the URI, so the app receives the full destination.
   var intentUrl = 'intent://community/reel/' + encodeURIComponent(id)
-    + '#Intent;scheme=aero;package=com.flutto.aero;end';
+    + '#Intent;scheme=aero;package=com.flutto.aero;S.browser_fallback_url='
+    + encodeURIComponent(location.href) + ';end';
+  var aeroUrl = 'aero://community/reel/' + encodeURIComponent(id);
   btn.setAttribute('href', intentUrl);
   document.getElementById('hint').style.display = 'block';
-  // Bounce straight into the app; the button stays as the manual fallback.
-  // (Browsers that block the gesture-less jump still get the button.)
-  window.location.replace(target);
+  // Bounce straight into the app: intent:// first (Chrome/Custom Tab),
+  // aero:// as fallback for browsers that don't know intent:.
+  var left = false;
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) left = true;
+  });
+  window.location.assign(intentUrl);
+  setTimeout(function () {
+    if (!left) window.location.assign(aeroUrl);
+  }, 1200);
 })();
 </script>
 </body>

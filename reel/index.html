@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aero — Opening reel…</title>
+<style>
+  :root { color-scheme: dark; }
+  * { margin: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(120% 100% at 50% 0%, #1E0043 0%, #000643 100%);
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif; color: #fff;
+    padding: 24px;
+  }
+  .card {
+    width: 100%; max-width: 360px; text-align: center; padding: 40px 28px;
+    background: linear-gradient(160deg, rgba(255,255,255,.09), rgba(255,255,255,.045));
+    border: 1px solid rgba(255,255,255,.12); border-radius: 28px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.45);
+  }
+  .logo {
+    width: 72px; height: 72px; margin: 0 auto 20px; border-radius: 22px;
+    background: linear-gradient(135deg, #8400FF, #7200FF);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 34px; font-weight: 800;
+    box-shadow: 0 12px 32px rgba(132,0,255,.45);
+  }
+  h1 { font-size: 22px; margin-bottom: 8px; }
+  p { font-size: 14px; opacity: .75; line-height: 1.6; margin-bottom: 24px; }
+  .btn {
+    display: inline-block; padding: 14px 32px; border-radius: 16px;
+    background: linear-gradient(135deg, #8400FF, #7200FF);
+    color: #fff; text-decoration: none; font-weight: 700; font-size: 15px;
+    box-shadow: 0 10px 26px rgba(132,0,255,.4);
+  }
+  .hint { margin-top: 18px; font-size: 12px; opacity: .5; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">A</div>
+    <h1>Opening in Aero…</h1>
+    <p id="msg">Taking you to the reel in the Aero app.<br>جاري فتح الريل في تطبيق Aero</p>
+    <a class="btn" id="openBtn" href="#">Open in Aero</a>
+    <p class="hint" id="hint" style="display:none">
+      Nothing happened? The link opens the reel if Aero is installed on this device.
+    </p>
+  </div>
+<script>
+(function () {
+  var id = new URLSearchParams(location.search).get('id') || '';
+  // Post ids are UUIDs; refuse anything else so this page can't be used as an
+  // open redirect or script injector.
+  var safe = /^[A-Za-z0-9-]{1,64}$/.test(id);
+  var msg = document.getElementById('msg');
+  var btn = document.getElementById('openBtn');
+  if (!safe) {
+    msg.textContent = 'This Aero link is missing its reel id.';
+    btn.style.display = 'none';
+    return;
+  }
+  var target = 'aero://community/reel/' + encodeURIComponent(id);
+  btn.setAttribute('href', target);
+  document.getElementById('hint').style.display = 'block';
+  // Bounce straight into the app; the button stays as the manual fallback.
+  window.location.replace(target);
+})();
+</script>
+</body>
+</html>

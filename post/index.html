@@ -62,12 +62,23 @@
   }
   // Chrome and Custom Tabs honor intent:// URLs natively, package-pinned;
   // the id rides in the URI, so the app receives the full destination.
+  // When the app is NOT installed Chrome follows browser_fallback_url back
+  // here with app_missing=1; that flag stops the auto-bounce loop and tells
+  // the user to install the app instead of reloading forever.
+  var backHere = location.origin + location.pathname + '?id='
+    + encodeURIComponent(id) + '&app_missing=1';
   var intentUrl = 'intent://community/post/' + encodeURIComponent(id)
     + '#Intent;scheme=aero;package=com.flutto.aero;S.browser_fallback_url='
-    + encodeURIComponent(location.href) + ';end';
+    + encodeURIComponent(backHere) + ';end';
   var aeroUrl = 'aero://community/post/' + encodeURIComponent(id);
   btn.setAttribute('href', intentUrl);
   document.getElementById('hint').style.display = 'block';
+  var cameBack = new URLSearchParams(location.search).get('app_missing') === '1';
+  if (cameBack) {
+    msg.innerHTML = 'Aero is not installed on this device yet.<br>تطبيق Aero مش متسطب على الموبايل ده — نزّله الأول وبعدين افتح اللينك تاني.';
+    btn.setAttribute('href', aeroUrl);
+    return;
+  }
   // Bounce straight into the app: intent:// first (Chrome/Custom Tab),
   // aero:// as fallback for browsers that don't know intent:.
   var left = false;
